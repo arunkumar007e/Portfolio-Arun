@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-pure-white: #ffffff;
+  --color-silver-gray: #e5e7eb;
+  --color-charcoal: #374151;
+  --color-glass-bg: rgba(255, 255, 255, 0.04);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-highlight: rgba(255, 255, 255, 0.12);
+  --color-cursor-glow: rgba(255, 255, 255, 0.04);
+  --color-dark-bg: #050505;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: white;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+
+    a,
+    button,
+    [role="button"] {
+      cursor: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--color-glass-highlight),
+      0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .text-gradient {
+    color: #ffffff;
+  }
+
+
+
+  .glass-icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@keyframes float-1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  33% {
+    transform: translate(80px, -60px);
+  }
+
+  66% {
+    transform: translate(-40px, 80px);
+  }
+}
+
+@keyframes float-2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-100px, 60px);
+  }
+}
+
+@keyframes float-3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  40% {
+    transform: translate(60px, 40px);
+  }
+
+  80% {
+    transform: translate(-30px, -50px);
+  }
+}
+
+@keyframes spin-ring {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ProfileCard: recolor the default rainbow holo-foil to a restrained
+   white/lavender pearl sheen, and square the corners to match the
+   site's sharp-edged glass cards instead of the default 30px radius. */
+.profile-card-scope {
+  --card-radius: 10px;
+  --behind-glow-color: rgba(150, 120, 220, 0.32);
+  --behind-glow-size: 42%;
+  --sunpillar-1: hsl(262, 30%, 90%);
+  --sunpillar-2: hsl(250, 22%, 94%);
+  --sunpillar-3: hsl(0, 0%, 97%);
+  --sunpillar-4: hsl(272, 32%, 87%);
+  --sunpillar-5: hsl(0, 0%, 100%);
+  --sunpillar-6: hsl(280, 28%, 91%);
+}
+
+@media (max-width: 640px) {
+  #tech-stack .logoloop {
+    --logoloop-gap: 28px !important;
+  }
+}
+
+.profile-card-scope .pc-details p {
+  width: auto;
+  white-space: nowrap;
+  max-width: 92%;
+  margin-inline: auto;
+  line-height: 1.3;
+}
